@@ -1,62 +1,74 @@
-import { MessageSquare, Mail, FileText, LayoutTemplate, Phone, CreditCard } from "lucide-react"
+import { MessageSquare, Zap, Shield, BarChart3, Code, Globe } from "lucide-react"
 
 const features = [
   {
     icon: MessageSquare,
-    title: "AI Chat Assistant",
-    description: "Powered by GPT-4, our AI assistant handles customer inquiries, generates content, and automates responses 24/7.",
+    title: "AI Chat",
+    description: "Natural conversations powered by GPT-4. Context-aware responses that understand your business.",
   },
   {
-    icon: Mail,
-    title: "Email Automation",
-    description: "Send personalized emails at scale. Automated follow-ups, newsletters, and transactional emails made simple.",
+    icon: Zap,
+    title: "Lightning Fast",
+    description: "Optimized for speed. Get responses in milliseconds, not seconds. Built on edge infrastructure.",
   },
   {
-    icon: FileText,
-    title: "Invoice Generation",
-    description: "Create professional PDF invoices instantly. Automatic calculations, custom branding, and one-click sending.",
+    icon: Shield,
+    title: "Enterprise Security",
+    description: "SOC 2 compliant with end-to-end encryption. Your data stays private and secure.",
   },
   {
-    icon: LayoutTemplate,
-    title: "Business Templates",
-    description: "Pre-built templates for marketing, SaaS, and e-commerce. Get started in minutes, not days.",
+    icon: Code,
+    title: "Developer First",
+    description: "Clean APIs, comprehensive SDKs, and detailed documentation. Ship in hours, not weeks.",
   },
   {
-    icon: Phone,
-    title: "AI Voice Calls",
-    description: "Automated outbound calls powered by AI. Perfect for reminders, confirmations, and lead qualification.",
+    icon: BarChart3,
+    title: "Analytics",
+    description: "Real-time insights into usage, costs, and performance. Make data-driven decisions.",
   },
   {
-    icon: CreditCard,
-    title: "Stripe Integration",
-    description: "Accept payments with one-click checkout. Subscriptions, one-time payments, and invoicing built-in.",
+    icon: Globe,
+    title: "Global Scale",
+    description: "Deploy worldwide with automatic scaling. Handle millions of requests without breaking a sweat.",
   },
 ]
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="px-6 py-20 md:py-32">
-      <div className="mx-auto max-w-7xl">
+    <section id="features" className="border-t border-border/40 px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-            Everything you need to automate
+          <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+            Built for developers
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Powerful features that help you save time, reduce costs, and scale your business without adding headcount.
+          <p className="text-muted-foreground">
+            Everything you need to build production-ready AI applications.
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border/60 bg-border/60 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="group relative rounded-2xl border border-border bg-card p-8 transition-all hover:border-accent/50 hover:bg-card/80"
+              className="group bg-card p-6 transition-colors hover:bg-secondary/30"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 transition-colors group-hover:bg-accent/20">
-                <feature.icon className="h-6 w-6 text-accent" />
-              </div>
-              <h3 className="mb-2 text-xl font-semibold text-foreground">{feature.title}</h3>
-              <p className="text-muted-foreground">{feature.description}</p>
+              <feature.icon className="mb-4 h-5 w-5 text-muted-foreground" />
+              <h3 className="mb-2 font-medium text-foreground">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-20 grid gap-px overflow-hidden rounded-xl border border-border/60 bg-border/60 md:grid-cols-4">
+          {[
+            { stat: "99.9%", label: "Uptime SLA" },
+            { stat: "50ms", label: "Avg response" },
+            { stat: "10M+", label: "API calls/day" },
+            { stat: "5,000+", label: "Customers" },
+          ].map((item) => (
+            <div key={item.label} className="flex flex-col items-center bg-card py-8 text-center">
+              <span className="text-3xl font-semibold text-foreground">{item.stat}</span>
+              <span className="mt-1 text-sm text-muted-foreground">{item.label}</span>
             </div>
           ))}
         </div>

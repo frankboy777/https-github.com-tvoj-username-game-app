@@ -1,65 +1,103 @@
+"use client"
+
 import Link from "next/link"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles, Zap, Shield, BarChart3 } from "lucide-react"
+import { ArrowRight, ChevronRight } from "lucide-react"
+
+const chatDemo = [
+  { role: "user", content: "Create a landing page for my startup" },
+  { role: "assistant", content: "I'll create a modern landing page with a hero section, features grid, and pricing table. Let me generate that for you..." },
+]
 
 export function HeroSection() {
+  const [displayedMessages, setDisplayedMessages] = useState<typeof chatDemo>([])
+  const [isTyping, setIsTyping] = useState(false)
+
+  useEffect(() => {
+    const showMessages = async () => {
+      await new Promise((r) => setTimeout(r, 800))
+      setDisplayedMessages([chatDemo[0]])
+      await new Promise((r) => setTimeout(r, 600))
+      setIsTyping(true)
+      await new Promise((r) => setTimeout(r, 1200))
+      setIsTyping(false)
+      setDisplayedMessages(chatDemo)
+    }
+    showMessages()
+  }, [])
+
   return (
-    <section className="relative overflow-hidden px-6 pt-32 pb-20 md:pt-40 md:pb-32">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-accent/5 blur-3xl" />
-      </div>
+    <section className="relative px-6 pt-28 pb-16 md:pt-36 md:pb-24">
+      <div className="mx-auto max-w-4xl text-center">
+        <Link
+          href="#features"
+          className="group mb-8 inline-flex items-center gap-2 rounded-full border border-border/60 bg-secondary/30 px-4 py-1.5 text-sm text-muted-foreground transition-colors hover:border-border hover:text-foreground"
+        >
+          <span>Introducing AI Nexus</span>
+          <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+        </Link>
 
-      <div className="mx-auto max-w-5xl text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2">
-          <Sparkles className="h-4 w-4 text-accent" />
-          <span className="text-sm text-muted-foreground">Introducing AI-Powered Automation</span>
-        </div>
-
-        <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight text-foreground md:text-6xl lg:text-7xl">
-          The fastest way to
-          <span className="block text-accent">automate your business</span>
+        <h1 className="mb-6 text-balance text-4xl font-semibold tracking-tight text-foreground md:text-5xl lg:text-6xl">
+          The fastest way to build
+          <br />
+          <span className="text-muted-foreground">AI-powered products</span>
         </h1>
 
-        <p className="mx-auto mb-10 max-w-2xl text-pretty text-lg text-muted-foreground md:text-xl">
-          Streamline operations with AI chat, automated emails, invoice generation, and smart templates. Built for modern teams who demand efficiency.
+        <p className="mx-auto mb-8 max-w-xl text-pretty text-base text-muted-foreground md:text-lg">
+          Build transformative AI experiences powered by industry-leading models and tools. Ship faster with intelligent automation.
         </p>
 
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Button size="lg" asChild>
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button size="lg" className="rounded-full px-6" asChild>
             <Link href="#pricing" className="gap-2">
-              Start Building
+              Start building
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
-          <Button variant="outline" size="lg" asChild>
-            <Link href="/chat">Try AI Chat</Link>
+          <Button variant="ghost" size="lg" className="gap-1 text-muted-foreground" asChild>
+            <Link href="/chat">
+              View API pricing
+              <ChevronRight className="h-4 w-4" />
+            </Link>
           </Button>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card/50 p-6 backdrop-blur-sm">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
-              <Zap className="h-6 w-6 text-accent" />
+        <div className="mx-auto mt-16 max-w-3xl">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-border/60 bg-card/50 p-5 text-left">
+              <div className="mb-4 flex items-center gap-2">
+                <div className="h-6 w-6 rounded-full bg-muted" />
+                <span className="text-sm text-muted-foreground">User prompt</span>
+              </div>
+              <div className="space-y-3">
+                {displayedMessages.filter(m => m.role === "user").map((msg, i) => (
+                  <p key={i} className="text-sm text-foreground">{msg.content}</p>
+                ))}
+              </div>
             </div>
-            <h3 className="font-semibold text-foreground">Lightning Fast</h3>
-            <p className="text-sm text-muted-foreground">AI responses in milliseconds</p>
-          </div>
 
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card/50 p-6 backdrop-blur-sm">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
-              <Shield className="h-6 w-6 text-accent" />
+            <div className="rounded-xl border border-border/60 bg-secondary/20 p-5 text-left">
+              <div className="mb-4 flex items-center gap-2">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-foreground">
+                  <span className="text-xs font-bold text-background">AI</span>
+                </div>
+                <span className="text-sm text-muted-foreground">AI Response</span>
+              </div>
+              <div className="space-y-3">
+                {isTyping ? (
+                  <div className="flex gap-1">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-muted-foreground" style={{ animationDelay: "0ms" }} />
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-muted-foreground" style={{ animationDelay: "150ms" }} />
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-muted-foreground" style={{ animationDelay: "300ms" }} />
+                  </div>
+                ) : (
+                  displayedMessages.filter(m => m.role === "assistant").map((msg, i) => (
+                    <p key={i} className="text-sm text-foreground">{msg.content}</p>
+                  ))
+                )}
+              </div>
             </div>
-            <h3 className="font-semibold text-foreground">Enterprise Security</h3>
-            <p className="text-sm text-muted-foreground">SOC 2 compliant infrastructure</p>
-          </div>
-
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card/50 p-6 backdrop-blur-sm">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
-              <BarChart3 className="h-6 w-6 text-accent" />
-            </div>
-            <h3 className="font-semibold text-foreground">Real-time Analytics</h3>
-            <p className="text-sm text-muted-foreground">Track everything that matters</p>
           </div>
         </div>
       </div>
