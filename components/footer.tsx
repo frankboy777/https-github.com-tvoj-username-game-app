@@ -1,10 +1,11 @@
 import Link from "next/link"
+import { FileText } from "lucide-react"
 
 const footerLinks = {
   Product: [
     { name: "Features", href: "#features" },
     { name: "Pricing", href: "#pricing" },
-    { name: "Chat", href: "/chat" },
+    { name: "Templates", href: "#templates" },
     { name: "Dashboard", href: "/dashboard" },
   ],
   Company: [
@@ -16,8 +17,8 @@ const footerLinks = {
   Resources: [
     { name: "Documentation", href: "#" },
     { name: "API Reference", href: "#" },
-    { name: "Status", href: "#" },
-    { name: "Changelog", href: "#" },
+    { name: "Help Center", href: "#" },
+    { name: "Invoice Guide", href: "#" },
   ],
   Legal: [
     { name: "Privacy", href: "#" },
@@ -33,13 +34,13 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-5">
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-foreground">
-                <span className="text-sm font-bold text-background">AI</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent">
+                <FileText className="h-4 w-4 text-accent-foreground" />
               </div>
-              <span className="text-lg font-medium text-foreground">Nexus</span>
+              <span className="text-lg font-semibold text-foreground">InvoiceAI</span>
             </Link>
-            <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-              Build AI-powered products faster with our platform.
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              AI-powered invoice generation for modern businesses.
             </p>
           </div>
 
@@ -64,17 +65,17 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border/40 pt-8 md:flex-row">
           <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} AI Nexus. All rights reserved.
+            {new Date().getFullYear()} InvoiceAI. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Twitter
             </Link>
             <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              GitHub
+              LinkedIn
             </Link>
             <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-              Discord
+              GitHub
             </Link>
           </div>
         </div>

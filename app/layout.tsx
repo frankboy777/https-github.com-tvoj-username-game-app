@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'AI Nexus - Build AI-Powered Products',
-  description: 'The fastest way to build AI-powered products. Ship transformative AI experiences with industry-leading models and tools.',
+  title: 'InvoiceAI - Smart Invoice Generator',
+  description: 'Generate professional invoices instantly with AI. Smart pricing suggestions, multi-language support, and automatic tax calculations.',
   generator: 'v0.app',
   icons: {
     icon: [

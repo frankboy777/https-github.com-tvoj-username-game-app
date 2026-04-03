@@ -1,54 +1,61 @@
 "use client"
 
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const plans = [
   {
-    name: "Hobby",
+    name: "Basic",
     price: "$0",
     period: "/month",
-    description: "Perfect for side projects and experimentation.",
+    description: "For freelancers just getting started.",
     features: [
-      "1,000 API calls/month",
-      "GPT-4o mini access",
-      "Community support",
-      "Basic analytics",
+      "5 invoices per month",
+      "2 invoice templates",
+      "PDF download",
+      "Basic AI suggestions",
+      "Email support",
     ],
-    cta: "Get started",
+    cta: "Start Free",
+    href: "/invoice/new",
     highlighted: false,
   },
   {
     name: "Pro",
-    price: "$20",
+    price: "$29",
     period: "/month",
-    description: "For professional developers and small teams.",
+    description: "For growing businesses and agencies.",
     features: [
-      "100,000 API calls/month",
-      "GPT-4o & Claude access",
+      "Unlimited invoices",
+      "All 4 templates",
+      "Advanced AI suggestions",
+      "Multi-language support",
+      "Smart tax calculation",
+      "Custom branding",
       "Priority support",
-      "Advanced analytics",
-      "Custom fine-tuning",
-      "Webhook integrations",
     ],
-    cta: "Start free trial",
+    cta: "Start Pro Trial",
+    href: "/invoice/new",
     highlighted: true,
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    period: "",
-    description: "For organizations with advanced requirements.",
+    name: "Premium",
+    price: "$79",
+    period: "/month",
+    description: "For enterprises and large teams.",
     features: [
-      "Unlimited API calls",
-      "All models included",
-      "Dedicated support",
-      "Custom SLAs",
-      "SSO & SAML",
-      "On-premise deployment",
+      "Everything in Pro",
+      "Team collaboration",
+      "API access",
+      "Custom integrations",
+      "Dedicated account manager",
+      "White-label options",
+      "SLA guarantee",
     ],
-    cta: "Contact sales",
+    cta: "Contact Sales",
+    href: "/invoice/new",
     highlighted: false,
   },
 ]
@@ -62,7 +69,7 @@ export function PricingSection() {
             Simple, transparent pricing
           </h2>
           <p className="text-muted-foreground">
-            Start free, scale as you grow. No hidden fees or surprise charges.
+            Start free, upgrade when you need more. No hidden fees.
           </p>
         </div>
 
@@ -73,14 +80,14 @@ export function PricingSection() {
               className={cn(
                 "relative flex flex-col rounded-xl border p-6",
                 plan.highlighted
-                  ? "border-foreground/20 bg-secondary/30"
+                  ? "border-accent/50 bg-accent/5"
                   : "border-border/60 bg-card/50"
               )}
             >
               {plan.highlighted && (
                 <div className="absolute -top-3 left-4">
-                  <span className="rounded-full bg-foreground px-3 py-1 text-xs font-medium text-background">
-                    Popular
+                  <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
+                    Recommended
                   </span>
                 </div>
               )}
@@ -97,20 +104,22 @@ export function PricingSection() {
               <ul className="mb-6 flex-1 space-y-2.5">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                     <span className="text-sm text-muted-foreground">{feature}</span>
                   </li>
                 ))}
               </ul>
 
               <Button
-                variant={plan.highlighted ? "default" : "outline"}
                 className={cn(
-                  "w-full rounded-lg",
-                  plan.highlighted && "bg-foreground text-background hover:bg-foreground/90"
+                  "w-full rounded-full",
+                  plan.highlighted
+                    ? "bg-accent text-accent-foreground hover:bg-accent/90"
+                    : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 )}
+                asChild
               >
-                {plan.cta}
+                <Link href={plan.href}>{plan.cta}</Link>
               </Button>
             </div>
           ))}

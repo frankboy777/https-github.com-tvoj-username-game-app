@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { FileText, Menu, X } from "lucide-react"
 
 export function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -12,10 +12,10 @@ export function Navigation() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/95 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-foreground">
-            <span className="text-sm font-bold text-background">AI</span>
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent">
+            <FileText className="h-4 w-4 text-accent-foreground" />
           </div>
-          <span className="text-lg font-medium text-foreground">Nexus</span>
+          <span className="text-lg font-semibold text-foreground">InvoiceAI</span>
         </Link>
 
         <div className="hidden items-center gap-6 md:flex">
@@ -25,8 +25,8 @@ export function Navigation() {
           <Link href="#pricing" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
             Pricing
           </Link>
-          <Link href="/chat" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-            Chat
+          <Link href="#templates" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            Templates
           </Link>
           <Link href="/dashboard" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
             Dashboard
@@ -35,10 +35,10 @@ export function Navigation() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Button variant="ghost" size="sm" asChild>
-            <Link href="/dashboard">Log in</Link>
+            <Link href="/dashboard">Sign In</Link>
           </Button>
-          <Button size="sm" className="rounded-full px-4" asChild>
-            <Link href="#pricing">Get Started</Link>
+          <Button size="sm" className="rounded-full bg-accent px-4 text-accent-foreground hover:bg-accent/90" asChild>
+            <Link href="/invoice/new">Create Invoice</Link>
           </Button>
         </div>
 
@@ -58,40 +58,24 @@ export function Navigation() {
       {mobileMenuOpen && (
         <div className="border-t border-border/50 bg-background px-6 py-4 md:hidden">
           <div className="flex flex-col gap-4">
-            <Link
-              href="#features"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
-            >
+            <Link href="#features" className="text-sm text-muted-foreground" onClick={() => setMobileMenuOpen(false)}>
               Features
             </Link>
-            <Link
-              href="#pricing"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
-            >
+            <Link href="#pricing" className="text-sm text-muted-foreground" onClick={() => setMobileMenuOpen(false)}>
               Pricing
             </Link>
-            <Link
-              href="/chat"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Chat
+            <Link href="#templates" className="text-sm text-muted-foreground" onClick={() => setMobileMenuOpen(false)}>
+              Templates
             </Link>
-            <Link
-              href="/dashboard"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
-            >
+            <Link href="/dashboard" className="text-sm text-muted-foreground" onClick={() => setMobileMenuOpen(false)}>
               Dashboard
             </Link>
             <div className="flex flex-col gap-2 pt-4">
               <Button variant="ghost" size="sm" asChild>
-                <Link href="/dashboard">Log in</Link>
+                <Link href="/dashboard">Sign In</Link>
               </Button>
-              <Button size="sm" className="rounded-full" asChild>
-                <Link href="#pricing">Get Started</Link>
+              <Button size="sm" className="rounded-full bg-accent text-accent-foreground" asChild>
+                <Link href="/invoice/new">Create Invoice</Link>
               </Button>
             </div>
           </div>
